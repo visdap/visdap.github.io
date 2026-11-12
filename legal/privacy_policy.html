@@ -108,6 +108,7 @@
       <li>your Pro status (whether a subscription is active and which product it is);</li>
       <li>small service records, such as the date of the first launch and when the app last offered the store's rating window, so that this window is not shown too often.</li>
     </ul>
+    <p>You can export your tasks to a file you choose; the export stays with you and is not sent to us.</p>
     <p>This information is never transmitted to us. It is not transmitted to any third party either, except when you use the optional Windows AI assistant, which sends the task details described in section 5.2 to Anthropic. Where exactly the information is stored on each platform is described below.</p>
 
     <h2>3. Android phone and tablet</h2>
@@ -121,6 +122,8 @@
     <p><strong>Start after reboot.</strong> Used to restore your reminders and the floating clock after the phone restarts.</p>
     <p><strong>Internet and network state.</strong> Used only by Google Play services: Google Play Billing (to show prices and offers, including whether a free trial is available to you, and to process subscriptions) and the Google Play In-App Review window (to let you rate the app). The app itself makes no other network requests.</p>
 
+    <p><strong>Earlier installation flag.</strong> The app keeps on your device a flag showing whether this installation was made before Visdap moved to Pro, only to show a one-time notice; it is not sent anywhere.</p>
+
     <h2>4. Wear OS watch and watch face</h2>
     <p><strong>Storage.</strong> The watch app keeps the data it receives from your phone, and your watch settings, in its private storage on the watch. When your phone is temporarily unreachable, the actions you take on the watch are kept there in a local queue of commands (up to 100 commands, each kept for no longer than 7 days) and are delivered to your phone as soon as it is reachable again.</p>
     <p><strong>Synchronization with your phone.</strong> If you use a Wear OS watch with Visdap, the phone app sends data to your own watch through the Wear OS Data Layer, a connection between your paired devices provided by Google Play services. The data sent is:</p>
@@ -130,7 +133,7 @@
       <li>your day templates (names), so that you can apply one from the watch;</li>
       <li>the phone app's settings that can be viewed and changed on the watch: theme, language, date of birth, expected lifespan, life counter display, sound and vibration, the evening planning reminder and its time, the checklist display, and the countdown mode (life or a chosen project);</li>
       <li>the state of the current focus session (phase, remaining time, pause, round, and the name and color of the selected project);</li>
-      <li>whether you have Visdap Pro, so that the watch shows the same features as the phone, and the date until which the free version works on your installation (if any).</li>
+      <li>whether you have Visdap Pro, so that the watch shows the same features as the phone.</li>
     </ul>
     <p>The watch sends back the commands you give on it: add a task, mark a task done, snooze or move a task, check or uncheck a checklist item, apply a day template, change a phone app setting, and start, pause, resume, skip or stop a focus session. The watch's tiles and complications show this same data (for example your next task, day progress, days left and the focus timer) on your watch and watch face. This exchange happens only between your own paired devices; none of this data is sent to our servers or to anyone else, and we do not receive any of it.</p>
     <p><strong>Voice and keyboard input.</strong> When you add a task on the watch, the title is entered through the system input of Wear OS (voice or keyboard). Speech recognition is performed by the system, not by Visdap: the app has no microphone permission, never receives audio and gets only the resulting text.</p>
@@ -140,7 +143,7 @@
     <h2>5. Windows (Microsoft Store)</h2>
     <p><strong>Storage.</strong> On Windows the app keeps your data in the folder <code>%APPDATA%\TimeForLife</code> of your Windows user account. For the version installed from the Microsoft Store, Windows keeps this folder in the app's own private package storage. The folder contains:</p>
     <ul>
-      <li><code>clock_config.json</code> — your tasks, projects, day plans, life counter data and settings, plus automatic safety copies of this file (a <code>.bak</code> file and the <code>backups</code> subfolder) that protect your data if the PC shuts down unexpectedly; from the version that moves Windows to Pro, it also keeps a local flag (<code>legacy_free_grace</code>) that records whether this installation was made before Visdap moved to Pro, which decides until when the free version works;</li>
+      <li><code>clock_config.json</code> — your tasks, projects, day plans, life counter data and settings, plus automatic safety copies of this file (a <code>.bak</code> file and the <code>backups</code> subfolder) that protect your data if the PC shuts down unexpectedly; from the version that moves Windows to Pro, it also keeps a local flag (<code>legacy_free_grace</code>) that records whether this installation was made before Visdap moved to Pro, only to show a one-time notice; it is not sent anywhere;</li>
       <li><code>pomodoro.json</code> — focus sessions and the time worked on projects;</li>
       <li><code>license.json</code> — your Pro status;</li>
       <li><code>review.json</code> — the service record used to time the rating window;</li>
@@ -149,6 +152,7 @@
       <li><code>ai_key.bin</code> — your Anthropic API key, encrypted, if you added one for the AI assistant (section 5.2);</li>
       <li><code>startup.log</code> and <code>crash.log</code> — local technical logs (messages about loading the settings file and details of unexpected errors). They stay on your PC and are never sent anywhere.</li>
     </ul>
+    <p><strong>Windows 11 widget.</strong> If you add the Visdap widget to the Windows 11 widgets board, the app's widget component reads your plans from the folder above and passes to Windows only a picture of your 24-hour dial (the colored sectors of your tasks, the time, the date and the minutes left in the current task), without task names or other text. Windows shows this picture on your widgets board on your device; Visdap does not send it to our servers or to anyone else. How Windows itself handles the widgets board is described in the Microsoft Privacy Statement. Removing the widget from the board stops this.</p>
     <p><strong>Backup copies in your Documents folder.</strong> So that your data survives reinstalling the app, the app automatically saves a copy of <code>clock_config.json</code>, <code>pomodoro.json</code> and your own sounds as ZIP files in <code>Documents\Visdap</code> (every few hours and when you exit; the latest copy plus up to 7 daily copies). Versions up to 1.1.4 saved these copies in <code>Documents\Time for Life</code>; later versions still find copies there and never change or delete them. You can also save, restore or open these copies in the app's settings. If your Documents folder is synchronized with OneDrive, Windows uploads these copies to your OneDrive; that synchronization is controlled by you and Microsoft, not by us.</p>
     <p><strong>Network.</strong> Apart from the optional calendar subscriptions and AI assistant described in sections 5.1 and 5.2, which you turn on yourself, the Windows app makes no network requests of its own. It uses the Microsoft Store services built into Windows (<code>Windows.Services.Store</code>) to check whether your Visdap Pro subscription is active, to show its price in your currency, to open the Microsoft Store purchase window and, occasionally, to show the Microsoft Store rating window. Links in the app (Terms of Use, this policy, subscription management in your Microsoft account, the app's pages in other stores) open in your web browser or in the Microsoft Store app.</p>
     <p><strong>Other features.</strong> Reminders are shown by the app itself and in the Windows notification area. The optional “Run at Windows startup” setting registers the app to start when you sign in; you can turn it off in the app or in Windows Settings › Apps › Startup. The quick-capture keyboard shortcut is registered with Windows only to open the quick task window; the app does not record or read other keystrokes. The Windows app does not access the calendars stored in Windows or in other apps, your location, camera, microphone or contacts; it shows only the calendars you subscribe to yourself (section 5.1).</p>
@@ -180,7 +184,7 @@
     <p><strong>No tracking.</strong> The iPhone and Mac apps contain no advertising, analytics or tracking code and do not collect data as defined by Apple's App Privacy requirements.</p>
 
     <h2>7. Purchases</h2>
-    <p>Visdap Pro is an auto-renewable subscription. Payment is always processed by the store you bought it from; we do not receive or store your card details or your store account information. The app stores only whether a subscription is active and the product identifier, on your device. The store tells the app which offers, such as a free trial, are available to you; the app does not save this information.</p>
+    <p>Visdap Pro is an auto-renewable subscription. Payment is always processed by the store you bought it from; we do not receive or store your card details or your store account information. The app stores only whether a subscription is active and the product identifier, on your device. The store tells the app which offers, such as a free trial, are available to you. If you start a free trial, the app saves its end date on your device only; it is not sent anywhere.</p>
     <ul>
       <li><strong>Android and Wear OS:</strong> Google Play Billing — see the <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a>.</li>
       <li><strong>Windows:</strong> the Microsoft Store, through your Microsoft account — see the <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsoft Privacy Statement</a>.</li>
