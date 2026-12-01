@@ -237,6 +237,17 @@ p { margin: 0 0 1em; }
 :root[data-theme="dark"] .badge-ms .on-dark { display: block; }
 
 .hero-dial { margin: 0; justify-self: center; width: min(100%, 460px); }
+/* Взірець «Чорне золото + Сапфір» (рішення власника 10.11): прозорий диск на темній «тарілці», щоб золотий обідок читався й на пастелі, й на темному тлі. */
+.hero-dial { position: relative; text-align: center; }
+.hero-dial picture { position: relative; display: block; aspect-ratio: 1; }
+.hero-dial picture::before { content: ""; position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(9 24 27 / 55%) 72%, rgb(9 24 27 / 22%) 86%, transparent); z-index: 0; }
+:root[data-theme="dark"] .hero-dial picture::before { background: radial-gradient(closest-side, rgb(232 200 120 / 0%) 88%, rgb(232 200 120 / 16%) 93%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dial picture::before { background: radial-gradient(closest-side, rgb(232 200 120 / 0%) 88%, rgb(232 200 120 / 16%) 93%, transparent); } }
+.hero-dial img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.hero-dial figcaption { margin-top: 18px; font-size: 0.92rem; color: var(--muted); max-width: 30em; margin-inline: auto; }
+.read-dial { margin: 0; }
+/* На телефоні диск вужчий за колонку: «тарілка» (inset -6%) не має виходити за край екрана. */
+@media (max-width: 55.99em) { .hero-dial { width: min(88%, 340px); } }
 .dial { width: 100%; filter: drop-shadow(0 12px 28px rgb(29 64 68 / 14%)); }
 .ring-free { fill: none; stroke: var(--ring-free); }
 .sector, .ring-past { fill: none; stroke-linecap: butt; }
@@ -304,6 +315,8 @@ section { padding: clamp(48px, 7vw, 96px) 0; }
 .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
 .plan h3 { font-size: 1.5rem; }
 .plan-pro { border: 2px solid var(--brand); }
+.get-pro { margin-top: 28px; }
+.get-pro .ticks { margin-top: 16px; }
 
 .more { display: inline-block; margin-top: 20px; font-weight: 700; }
 
@@ -386,15 +399,10 @@ section { padding: clamp(48px, 7vw, 96px) 0; }
 .cards-4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Один авторський момент: справи проявляються, а минула частина доби замальовується від 24 до «зараз». */
-  .hero-dial .sector { animation: sector-in 0.7s ease-out both; }
-  .hero-dial .sector:nth-of-type(2) { animation-delay: 0.08s; }
-  .hero-dial .sector:nth-of-type(3) { animation-delay: 0.16s; }
-  .hero-dial .sector:nth-of-type(4) { animation-delay: 0.24s; }
-  .hero-dial .ring-past { stroke-dasharray: 1 1; animation: past-in 1.4s cubic-bezier(.16,1,.3,1) 0.35s both; }
+  /* Взірець — LCP-картинка: без opacity:0, лише легке «наближення» (протокол 5 агентів 10.11). */
+  .hero-dial picture { animation: dial-in 0.4s cubic-bezier(.16,1,.3,1) both; }
 }
-@keyframes sector-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes past-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dial-in { from { transform: scale(0.97); } to { transform: none; } }
 
 /* Довга адреса пошти не має розпирати сітку при великому шрифті. */
 .foot-grid > * { min-width: 0; }
@@ -483,7 +491,9 @@ a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: va
 .sub-pic-wear-os-watch-face { border-radius: 50%; box-shadow: 0 0 0 10px #1b1d1f, 0 0 0 12px #3a3d40, var(--shadow); margin: 12px; }
 .sub-pic-android-widget { border-radius: 50%; }
 .sub-pic-windows-desktop-clock { width: min(100%, 560px); }
-.sub-pic-24-hour-planner, .sub-pic-freelance-day-planner, .sub-pic-study-planner { width: min(240px, 70vw); height: auto; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); }
+.sub-pic-freelance-day-planner, .sub-pic-study-planner { width: min(240px, 70vw); height: auto; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); }
+/* «Список проти кола» — 24-годинний ювелірний взірець (прозорий диск), без картки знімка телефона. */
+.sub-pic-24-hour-planner { width: min(300px, 76vw); height: auto; border-radius: 50%; box-shadow: none; filter: drop-shadow(0 14px 30px rgb(9 24 27 / 30%)); }
 .more-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
 .more-links a { display: inline-block; padding: 12px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 650; text-decoration: none; }
 .more-links a:hover { border-color: var(--brand); }
