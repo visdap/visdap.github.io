@@ -224,8 +224,6 @@ p { margin: 0 0 1em; }
 [data-os="windows"] .platform-list .p-windows { order: -1; }
 
 .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
-.ms-note { flex-basis: 100%; margin: 2px 0 0; font-size: .875rem; color: var(--muted); }
-.platforms .ms-note { margin-top: 6px; }
 .badge { display: inline-block; border-radius: 10px; }
 /* PNG Google Play містить вбудоване вільне поле; видима висота ≈ 48 px — не менша за значок Microsoft. Лівий відступ компенсуємо лише частково, щоб значок не виходив за поля сторінки. */
 .badge-gp img { height: 72px; width: 186px; max-width: none; margin-left: -10px; }
